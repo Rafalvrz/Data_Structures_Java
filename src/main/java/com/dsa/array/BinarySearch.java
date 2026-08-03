@@ -74,9 +74,10 @@ import java.util.Arrays;
  */
 
 public class BinarySearch {
+
     public static void main(String[] args) {
-        int array[] = new int[100];
-        int target = 42;
+        int array[] = new int[10];
+        int target = 6;
 
         for (int i = 0; i < array.length; i++) {
             array[i] = i;
@@ -92,51 +93,22 @@ public class BinarySearch {
     }
 
     private static int binarySearch(int[] array, int target){
-
         int low = 0;
-        int high = array.length - 1; // 100 - 1 = 99
-
+        int high = array.length - 1;
         while(low <= high){
-            // 0 <= 99 = true
-            // 0 <= 48 = true
-            // 25 <= 48 = true
-            // 37 <= 48 = true
-
             int middle = low + (high - low) / 2;
-            // 0 + (99 - 0) / 2 = 49
-            // 0 + (48 - 0) / 2 = 24
-            // 25 + (48 - 25) / 2 = 36
-            // 37 + (48 - 37) / 2 = 42
-
             int value = array[middle];
-            // array[49] = 49
-            // array[24] = 24
-            // array[36] = 36
-            // array[42] = 42
-
             System.out.println("middle: " + value);
-
             if (value < target){
                 low = middle + 1;
-                // 24 < 42 = true
-                // low = 24 + 1 = 25
-                // 36 < 42 = true
-                // low = 36 + 1 = 37
             }
-
             else if(value > target){
                 high = middle - 1;
-                // 49 > 42 = true
-                // high = 49 - 1 = 48
             }
-
             else {
                 return middle;
-                // 42 == 42
-                // target found
             }
         }
-
         // target not found
         return -1;
     }
